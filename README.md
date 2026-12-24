@@ -1,6 +1,6 @@
 # AI Receptionist: Vapi build export
 
-Exported 2026-12-07 (read-only GETs) from our live assistant "Laureline - Vallarian". Secrets, ids, the calendar id, the phone number and the webhook URL are replaced by placeholders. Not exported: the Make summary scenario (it lives in another Make org our connection cannot read) and the knowledge-base file content (the client uploads their own).
+Exported 2026-12-07 (read-only GETs) from our live assistant "Laureline - Tristarian". Secrets, ids, the calendar id, the phone number and the webhook URL are replaced by placeholders. Not exported: the Make summary scenario (it lives in another Make org our connection cannot read) and the knowledge-base file content (the client uploads their own).
 
 ## Files (`vapi-export/`)
 | File | What it is |
@@ -30,7 +30,7 @@ Exported 2026-12-07 (read-only GETs) from our live assistant "Laureline - Vallar
 5. Number: in the client dashboard buy or import a number and attach the assistant (`POST /phone-number`, see `phone-number.json`). Not scripted.
 
 ## Business-info directory: one source, two products
-Put `businessInfoDir` in `client.json`, pointing at the client's business-info directory — about, FAQ, hours, prices, policies, one `.md` file each. `install.mjs` uploads every file to Vapi (`POST /file`) and fills the knowledge tool's `fileIds` with the returned ids, so the hand-pasted `CLIENT_KB_FILE_ID_N` values are only the fallback for a client who uploaded by hand. That SAME directory is the one source both Vallarian products read: the ask-your-business chatbot ingests it via its `docsDir`, and this installer uploads it via `businessInfoDir`. One directory, two products, no second copy to drift. The shared sample is `kits/vallarian-demo/` in ask-your-business — the Vallarian demo business, canonical there, never forked per product. The shared rule — *"I'm not sure. Want me to pass this to the team?"* — is carried verbatim by the assistant's system prompt, and a pin test in `install.test.mjs` fails if a per-client rewrite drops it.
+Put `businessInfoDir` in `client.json`, pointing at the client's business-info directory — about, FAQ, hours, prices, policies, one `.md` file each. `install.mjs` uploads every file to Vapi (`POST /file`) and fills the knowledge tool's `fileIds` with the returned ids, so the hand-pasted `CLIENT_KB_FILE_ID_N` values are only the fallback for a client who uploaded by hand. That SAME directory is the one source both Tristarian products read: the ask-your-business chatbot ingests it via its `docsDir`, and this installer uploads it via `businessInfoDir`. One directory, two products, no second copy to drift. The shared sample is `kits/vallarian-demo/` in ask-your-business — the Tristarian demo business, canonical there, never forked per product. The shared rule — *"I'm not sure. Want me to pass this to the team?"* — is carried verbatim by the assistant's system prompt, and a pin test in `install.test.mjs` fails if a per-client rewrite drops it.
 
 ## Calendar tools: pinning the calendar (security)
 Problem: in our export, `calendarId` and `timeZone` are only a sentence in the tool `description` ("Always use calendarId ..."). Vapi documents both as fields the model fills in, defaulting to the connected account's primary calendar (https://docs.vapi.ai/tools/google-calendar). A caller could talk the model into checking or booking another calendar on the same Google account. Vapi's tool API (https://docs.vapi.ai/api-reference/tools/create) shows no fixed or const calendarId/timeZone setting for `google.calendar.*` tools: only `function`, `messages` and `rejectionPlan` (and the live tool JSON has none). The dashboard doc screenshot mentions Calendar ID and Timezone fields on the tool editor; whether those are stored as fixed values is NOT confirmed from the API, so check by GET `/tool/<id>` after setting them there.
@@ -71,4 +71,4 @@ Client provides: a Microsoft 365 account that authorises the Make connection (or
 
 ---
 
-© Vallarian. All rights reserved.
+© Tristarian. All rights reserved.

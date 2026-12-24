@@ -2,6 +2,6 @@
   "type": "google.calendar.availability.check",
   "function": {
     "name": "checkAvailability",
-    "description": "Check when Vallarian is free for a 30-minute discovery call. Always use calendarId <CLIENT_CALENDAR_ID> and timeZone America/New_York."
+    "description": "Check when Tristarian is free for a 30-minute discovery call. Always use calendarId <CLIENT_CALENDAR_ID> and timeZone America/New_York."
   }
 }
